@@ -1,0 +1,46 @@
+<div class="row h-100">
+@if (movieApi.movies() && movieApi.movies().Response === "True"){
+    @for (movieData of movieApi.movies().Search; track movieData;) {
+        
+        <div class="card mb-3 mx-auto col-8" style="max-width: 540px;">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img src="{{movieData.Poster}}" class="img-fluid rounded-start" alt="poster for {{movieData.Title}}">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8">
+                        <h5 class="card-title">{{movieData.Title}}</h5>
+                    </div>
+                    <div class="col-4">
+                        <p class="fw-light">{{movieData.Year}}</p>
+                    </div>
+                </div>
+                <p class="card-text fw-bold text-capitalize">{{movieData.Type}}</p>
+                
+                <a class="btn btn-warning" [routerLink]="['/movie', movieData.imdbID]">View Details</a>
+            </div>
+          </div>
+        </div>
+        </div>
+    }
+    
+} @else {
+    <p>{{movieApi.movies().Error}}</p>
+}
+</div>
+
+<div class="row my-3 justify-content-center align-items-center">
+  <div class="col-auto">
+    <button class="btn btn-primary" (click)="goToPreviousPage()" [disabled]="currentPage() === 1">Previous</button>
+  </div>
+
+  <div class="col-auto mx-3 text-center">
+    <p class="mb-0">{{currentPage()}} of {{totalPages()}}</p>
+  </div>
+
+  <div class="col-auto">
+    <button class="btn btn-primary" (click)="goToNextPage()" [disabled]="currentPage() === totalPages()">Next</button>
+  </div>
+</div>

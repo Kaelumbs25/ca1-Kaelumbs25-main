@@ -1,0 +1,61 @@
+
+@if (movieApi.movie(); as movieData){
+    <div class="row">
+        <div class="col-8 mx-auto">
+            <div class="row justify-content-between">
+                <div class="col-4">
+                    <h1 class="text-warning">{{movieData.Title}}</h1>
+                    <h3>Released: {{movieData.Released}}</h3>
+                </div>
+                <div class="col-4">
+                    <p class="fs-3">IMDb Rating: {{movieData.imdbRating}}/10</p>
+                    <p class="fs-3">IMDb Votes: {{movieData.imdbVotes}}</p>
+                </div>
+            </div>
+            <img src="{{movieData.Poster}}">
+            <h3>Plot</h3>
+            <p>{{movieData.Plot}}</p>
+            <div class="row">
+                <div class="col-6">
+                    
+                </div>
+                <div class="col-6">
+                   
+                </div>
+            </div>
+            <div class="row justify-content-center">
+            <div class="col-8">
+            <table class="table table-bordered">
+                <tr>
+                    <td>Runtime</td>
+                    <td>{{movieData.Runtime}}</td>
+                </tr>
+                <tr>
+                    <td>Type</td>
+                    <td>{{movieData.Type}}</td>
+                </tr>
+                <tr>
+                    <td>Genre</td>
+                    <td>{{movieData.Genre}}</td>
+                </tr>
+                <tr>
+                    <td>Director</td>
+                    <td>{{movieData.Director}}</td>
+                </tr>
+                <tr>
+                    <td>Writer</td>
+                    <td>{{movieData.Writer}}</td>
+                </tr>
+                <tr>
+                    <td>Actors</td>
+                    <td>{{movieData.Actors}}</td>
+                </tr>
+            </table>
+            </div>
+            </div>
+            
+        </div>
+    </div>
+}
+
+    

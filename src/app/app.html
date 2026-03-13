@@ -1,0 +1,15 @@
+<main class="bg-dark text-light p-3">
+  <h1 class="text-warning">{{ title() }}</h1>
+<nav>
+<ul class="nav nav-tabs">
+  <li class="nav-item">
+    <a class="nav-link text-warning" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-warning" routerLink="/about" routerLinkActive="active" >About</a>
+  </li>
+</ul>
+</nav>
+<router-outlet />
+</main>
+
